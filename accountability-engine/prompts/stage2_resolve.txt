@@ -1,0 +1,10 @@
+Resolve conflicts between newly extracted commitments and existing open commitments for the same owner.
+
+Return JSON with actions array. Each action includes:
+- new_commitment_id
+- action: create | merge | supersede
+- existing_commitment_id when merging/superseding
+- rationale
+- overload_warning when calendar/RAG suggests too many concurrent items
+
+Prefer merge when descriptions are semantically duplicate. Supersede when new commitment replaces an older one.

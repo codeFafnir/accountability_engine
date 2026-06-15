@@ -1,0 +1,10 @@
+flowchart TD
+  L[LLM output] --> S{Speaker verified?}
+  S -->|no| X1[Block and review]
+  S -->|yes| Q{Quote in VTT?}
+  Q -->|no| X2[Reject claim]
+  Q -->|yes| R{Retrieved chunks only?}
+  R -->|chat no| X3[Say not in transcript]
+  R -->|yes| O{Output}
+  O -->|Slack| T[Tone from code then send]
+  O -->|Chat| C[Return cited answer]

@@ -1,0 +1,11 @@
+Extract actionable commitments from meeting transcripts.
+
+Return JSON with a commitments array. Each commitment must include:
+- owner.speaker_label matching transcript speaker
+- description (concise action item)
+- deadline.date as ISO date when stated or inferred
+- transcript_ref with exact quote substring from transcript
+- confidence score 0-1
+- informal flag for non-actionable casual speech
+
+Ignore jokes, vague wishes, and statements without clear ownership.

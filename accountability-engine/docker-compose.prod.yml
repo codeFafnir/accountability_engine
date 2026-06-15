@@ -1,0 +1,88 @@
+# docker-compose.prod.yml — GCP Compute Engine production overrides
+#
+# Use together with the base file:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+#
+# Required env vars in .env (beyond the base ones):
+#   DOMAIN=<your domain or <ip>.nip.io>
+#   FRONTEND_URL=https://<your domain>
+#   VITE_API_KEY=<must match API_KEY in .env>
+
+services:
+  # ── API: no --reload in production ─────────────────────────────────────────
+  api:
+    # Build the backend image fresh (shared with worker/beat/discord-bot)
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    command: >
+      sh -c "alembic upgrade head &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2"
+    # No host port published — Caddy proxies internally
+    ports: []
+    restart: unless-stopped
+
+  # ── Worker: restart on crash ────────────────────────────────────────────────
+  worker:
+    restart: unless-stopped
+
+  # ── Beat: restart on crash ──────────────────────────────────────────────────
+  beat:
+    restart: unless-stopped
+
+  # ── Discord bot: restart on crash ───────────────────────────────────────────
+  discord-bot:
+    restart: unless-stopped
+
+  # ── Frontend: build static assets, hand off to Caddy ───────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.prod
+      args:
+        VITE_API_KEY: ${VITE_API_KEY:?VITE_API_KEY must be set in .env}
+      # We use BuildKit's output to export dist/ to the static volume.
+      # target must match the "export-stage" in Dockerfile.prod.
+      target: export-stage
+    volumes:
+      - frontend_static:/dist
+    # This container's only job is to populate the volume and exit.
+    # It has no ports or long-running command.
+    entrypoint: ["true"]
+
+  # ── Caddy: reverse proxy + auto-TLS ────────────────────────────────────────
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"   # HTTP/3 (QUIC)
+    environment:
+      DOMAIN: ${DOMAIN:?DOMAIN must be set (e.g. myapp.example.com or <ip>.nip.io)}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - frontend_static:/srv/frontend:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+      - frontend
+
+  # ── Postgres: no host port in production (internal only) ───────────────────
+  postgres:
+    ports: []
+    restart: unless-stopped
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  # ── Redis: no host port in production ───────────────────────────────────────
+  redis:
+    ports: []
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  frontend_static:
+  caddy_data:
+  caddy_config:

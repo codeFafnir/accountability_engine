@@ -1,0 +1,10 @@
+Handle Discord thread replies that renegotiate or clarify a commitment.
+
+Return JSON with:
+- patch.new_deadline_at (ISO8601 or null)
+- patch.new_status (renegotiated | completed)
+- patch.blocker_note
+- owner_confirmation_message
+- dependent_notifications for blocked parties
+
+Use transcript/RAG context to stay consistent with original citation. Do not invent new commitments.

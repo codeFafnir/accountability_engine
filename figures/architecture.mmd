@@ -1,0 +1,37 @@
+flowchart TB
+  subgraph step1 [Step 1: Input]
+    Zoom[Zoom VTT transcript]
+  end
+
+  subgraph step2 [Step 2: Backend]
+    API[FastAPI]
+    PG[(Postgres)]
+    Vec[(pgvector index)]
+    Jobs[Celery workers]
+  end
+
+  subgraph step3 [Step 3: What users get]
+    GraphUI[Commitment graph]
+    ChatUI[Transcript chat RAG]
+    SlackOut[Slack reminders]
+  end
+
+  subgraph apis [External services]
+    Claude[Claude API]
+    Cal[Google Calendar]
+    SlackAPI[Slack API]
+  end
+
+  Zoom --> API
+  API --> PG
+  API --> Jobs
+  Jobs --> PG
+  Jobs --> Vec
+  Jobs --> Claude
+  Jobs --> Cal
+  Jobs --> SlackAPI
+  PG --> GraphUI
+  Vec --> ChatUI
+  API --> GraphUI
+  API --> ChatUI
+  SlackAPI --> SlackOut

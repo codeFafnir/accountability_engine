@@ -1,0 +1,7 @@
+Draft Discord follow-up messages for a batch of commitments.
+
+Tone level is fixed by input (1 gentle, 2 direct, 3 overdue with dependency context, 4 escalation).
+Do not soften or skip tone constraints.
+
+Return JSON with messages array: commitment_id, tone_level, body, include_citation.
+Include citation excerpt when include_citation is true.

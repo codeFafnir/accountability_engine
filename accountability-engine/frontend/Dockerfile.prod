@@ -1,0 +1,23 @@
+# Stage 1: build
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+COPY package.json package-lock.json* ./
+RUN npm ci --prefer-offline
+
+COPY . .
+
+# VITE_API_KEY must be passed at build time via --build-arg so it is baked
+# into the static bundle. The value is not secret on the client side for a
+# pilot but keep it out of version control.
+ARG VITE_API_KEY=dev-api-key-change-me
+ENV VITE_API_KEY=${VITE_API_KEY}
+
+RUN npm run build
+
+# Stage 2: serve with Caddy
+# We output just the dist/ folder; Caddy serves it from the shared static volume.
+# The actual Caddy service is defined in docker-compose.prod.yml.
+FROM scratch AS export-stage
+COPY --from=builder /app/dist /dist

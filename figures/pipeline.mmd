@@ -1,0 +1,19 @@
+flowchart TD
+  A[1. Zoom VTT arrives] --> B[2. Parse and save transcript]
+  B --> C[3. Match speakers to people]
+  C --> D{4. Two tracks}
+
+  D --> E[Accountability track]
+  D --> F[RAG track]
+
+  E --> E1[Extract commitments]
+  E1 --> E2[Build dependency graph]
+  E2 --> E3[Slack follow-ups]
+
+  F --> F1[Chunk transcript]
+  F1 --> F2[Embed chunks]
+  F2 --> F3[Store in pgvector]
+  F3 --> F4[Chat with citations]
+
+  E3 --> G[Done or renegotiate in Slack]
+  F4 --> H[Ask questions anytime]

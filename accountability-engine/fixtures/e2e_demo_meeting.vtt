@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:06.500
+Jake Smith: Thanks everyone. Goal today is to lock owners and dates before we ship.
+
+00:00:07.000 --> 00:00:12.800
+Jake Smith: I'll deliver the API spec to the team by Friday, May 23rd.
+
+00:00:13.200 --> 00:00:18.400
+Priya Patel: Great. I'm blocked on Jake for the dashboard — I'll ship the dashboard by Monday, May 26th once the API spec lands.
+
+00:00:19.000 --> 00:00:24.600
+Alex Chen: I'll own the vendor integration doc and have it done by Tuesday, May 27th.
+
+00:00:25.000 --> 00:00:30.200
+Alex: I'll finalize the security review by June 1st.
+
+00:00:31.000 --> 00:00:36.800
+Jake Smith: I'll update the deployment checklist by end of day Friday.
+
+00:00:37.000 --> 00:00:42.500
+Jordan L.: I'll publish the weekly metrics report by Saturday.
+
+00:00:43.000 --> 00:00:48.000
+Priya Patel: I'll send the runbook to ops by Thursday, May 22nd.
+
+00:00:49.000 --> 00:00:54.200
+Guest User: I'll send the budget numbers tomorrow.
+
+00:00:55.000 --> 00:01:00.000
+Phone Caller: I can follow up on the contract redlines next week.
+
+00:01:01.000 --> 00:01:06.500
+Jake Smith: I should probably quit if this slips again, lol — just venting.
+
+00:01:07.000 --> 00:01:12.800
+Priya Patel: Maybe we could update the readme, probably next week, no worries.
+
+00:01:13.000 --> 00:01:18.000
+Jake Smith: I think we might refactor the auth module at some point.
+
+00:01:19.000 --> 00:01:24.500
+Priya Patel: Sounds good. I'll review Jake's API spec when it lands and flag any gaps.
+
+00:01:25.000 --> 00:01:30.000
+Guest User: Just listening in today, no action items from me.

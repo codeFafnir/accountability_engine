@@ -1,0 +1,14 @@
+sequenceDiagram
+  participant User
+  participant UI as Dashboard chat
+  participant API as FastAPI
+  participant Vec as pgvector
+  participant LLM as Claude
+
+  User->>UI: What did Jake promise about the API?
+  UI->>API: Question plus meeting scope
+  API->>Vec: Find top matching chunks
+  Vec-->>API: Speaker-labeled excerpts
+  API->>LLM: Answer using excerpts only
+  LLM-->>API: Reply plus citation lines
+  API-->>UI: Show answer with VTT sources

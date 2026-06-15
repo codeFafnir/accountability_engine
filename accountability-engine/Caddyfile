@@ -1,0 +1,53 @@
+# Caddyfile — production reverse proxy for the Accountability Engine
+#
+# Usage:
+#   Set DOMAIN env var to your domain (e.g. myapp.example.com or <ip>.nip.io).
+#   Caddy auto-provisions a TLS cert via ACME (Let's Encrypt) for real domains.
+#   For local testing with a plain IP, replace {$DOMAIN} with ":<port>" and
+#   remove the tls block.
+
+{$DOMAIN} {
+    # ── Optional basic-auth gate for the dashboard ─────────────────────────────
+    # Transcripts can contain sensitive meeting content. For a pilot deployment
+    # add HTTP basic auth as an extra layer in front of the React app.
+    #
+    # To enable:
+    #   1. Generate a bcrypt hash:  caddy hash-password --plaintext 'yourpassword'
+    #   2. Set env vars in .env:
+    #        CADDY_USER=admin
+    #        CADDY_HASH=<output from above, starting with $2a$ or $2b$>
+    #   3. Uncomment the basicauth block below.
+    #
+    # basicauth /* {
+    #     {$CADDY_USER} {$CADDY_HASH}
+    # }
+
+    # Serve pre-built React static assets
+    root * /srv/frontend
+    file_server
+
+    # Proxy all API requests to FastAPI
+    handle /api/* {
+        reverse_proxy api:8000
+    }
+
+    # React is a single-page app — unknown paths fall back to index.html
+    handle {
+        try_files {path} /index.html
+        file_server
+    }
+
+    # Force HTTPS — Caddy auto-provisions TLS via ACME (Let's Encrypt).
+    # Uses on_demand TLS so any subdomain/IP alias also gets a cert.
+    tls {
+        on_demand
+    }
+
+    # Enforce HSTS so browsers never fall back to HTTP
+    header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+    log {
+        output stdout
+        format json
+    }
+}

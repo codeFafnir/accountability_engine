@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:07.200
+Alex Chen: Alright let's get started. We've got a tight week — a few things are due Wednesday and the rest Friday. I want to make sure everyone knows exactly what they own.
+
+00:00:07.800 --> 00:00:14.500
+Jake Smith: Agreed. I'll kick off with frontend. I've been going through the customer feedback from last sprint and I have a clear list of UX fixes. I'll have those changes deployed by Wednesday.
+
+00:00:15.000 --> 00:00:22.000
+Priya Patel: Jake, are the nav redesign and the empty-state fixes both in that Wednesday scope or just one of them?
+
+00:00:22.500 --> 00:00:30.000
+Jake Smith: Both. The nav redesign is mostly CSS and the empty-state copy is a one-liner. The bigger lift is the onboarding flow improvements — customers flagged that the first-time setup is confusing. That one I'm targeting Wednesday as well but Friday is the fallback.
+
+00:00:30.500 --> 00:00:38.000
+Jordan Lee: On the backend side — Alex and I split the vendor API integration. I'm handling the authentication and token refresh flows with the vendor. I'll have that done by Wednesday.
+
+00:00:38.500 --> 00:00:46.000
+Alex Chen: And I'm owning the data sync endpoints — pulling order status and inventory updates from the vendor platform. That's a bit heavier so my target is Friday for full coverage, but I'll have the happy-path endpoint working by Wednesday for Jordan to test against.
+
+00:00:46.500 --> 00:00:54.000
+Jordan Lee: Perfect. Once Alex's sync endpoint is up I can wire the webhook callbacks. That's also Friday. Alex, can we do a quick joint review Wednesday afternoon once your initial endpoint is merged?
+
+00:00:54.500 --> 00:01:00.000
+Alex Chen: Yes, let's block 3pm Wednesday. I'll send a calendar invite.
+
+00:01:00.500 --> 00:01:08.000
+Priya Patel: For the product side — I'm putting together the delivery timeline doc and the beta usage analysis to share with the client. The timeline is straightforward, I'll finish that by Wednesday.
+
+00:01:08.500 --> 00:01:16.000
+Priya Patel: The usage analysis is more involved. I need the beta cohort retention numbers, session duration by feature, and a breakdown of which features had drop-off. I'm targeting Friday for that full report.
+
+00:01:16.500 --> 00:01:24.000
+Alex Chen: Priya, I can pull the raw session data from the analytics pipeline for you. I'll have a CSV export ready by Tuesday EOD so you have time to analyze it.
+
+00:01:24.500 --> 00:01:31.000
+Priya Patel: That would be great. And Jordan — can you add the API error rate and latency percentiles for the beta period? I want to include infra reliability numbers in the client report.
+
+00:01:31.500 --> 00:01:38.000
+Jordan Lee: Sure, I'll pull those from Datadog and drop them in the shared doc by Tuesday. I'll flag anything above our SLA threshold so you can call it out.
+
+00:01:38.500 --> 00:01:45.000
+Jake Smith: One shared item — the release notes. I started a draft but it needs input from everyone. Can we each add our section by Thursday so I can do a final pass Friday morning before we send to the client?
+
+00:01:45.500 --> 00:01:52.000
+Alex Chen: Works for me. I'll add the backend API changes section. Jordan, you cover infrastructure and vendor integration?
+
+00:01:52.500 --> 00:01:58.000
+Jordan Lee: Yes. I'll also add a known-issues section if anything comes up during integration testing this week.
+
+00:01:58.500 --> 00:02:05.000
+Priya Patel: I'll write the product summary and include a link to the full beta analysis once that's done Friday.
+
+00:02:05.500 --> 00:02:13.000
+Jake Smith: One more thing — QA sign-off. We need someone to run smoke tests on the vendor integration before we cut the release. Alex, since you're building the endpoints, could you and Jordan co-own that Wednesday evening?
+
+00:02:13.500 --> 00:02:19.000
+Alex Chen: Jordan and I can handle that after our 3pm sync. We'll run the test suite and file any blockers immediately.
+
+00:02:19.500 --> 00:02:26.000
+Jordan Lee: Agreed. If we find anything critical Wednesday night I want to have a heads-up channel so we can triage fast and not lose Thursday.
+
+00:02:26.500 --> 00:02:33.000
+Priya Patel: Good call. I'll create a Slack channel for release-week triage and add everyone. Let's all agree to respond within the hour if something is flagged as a blocker.
+
+00:02:33.500 --> 00:02:40.000
+Jake Smith: Sounds good. To recap — Wednesday deliverables are my UX fixes, Jordan's auth flow, Alex's initial sync endpoint, and Priya's timeline doc. Friday is Alex's full vendor integration, Jordan's webhooks, and my onboarding flow plus the full usage analysis from Priya.
+
+00:02:40.500 --> 00:02:46.000
+Alex Chen: And the release notes all contributed by Thursday, final review Friday morning before client send.
+
+00:02:46.500 --> 00:02:50.000
+Jordan Lee: Clear. Let's go.
